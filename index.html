@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Salon & Barbering Platform — Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211C17;
+    --paper:#F3ECDF;
+    --paper-2:#E9DFCB;
+    --forest:#1C2A22;
+    --forest-2:#25352A;
+    --oxblood:#8A2E2A;
+    --oxblood-2:#A6413B;
+    --brass:#B4924F;
+    --brass-dark:#8C6F34;
+    --cream:#EDE6D6;
+    --hairline: rgba(33,28,23,0.14);
+    --hairline-dark: rgba(237,230,214,0.18);
+    --maxw: 980px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    color:inherit;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+    margin-bottom:14px;
+    display:block;
+  }
+  .on-dark .eyebrow{ color:var(--brass); }
+
+  a{ color:inherit; }
+
+  /* ---------- Layout shells ---------- */
+  .page{
+    padding-left:0;
+  }
+  .rail{
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    width:168px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:0;
+    padding:0 0 0 34px;
+    z-index:50;
+  }
+  .rail-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 0;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:rgba(33,28,23,0.45);
+    border-left:2px solid var(--hairline);
+    padding-left:14px;
+    transition:color .25s ease, border-color .25s ease;
+  }
+  .rail-item .num{ min-width:20px; color:inherit; }
+  .rail-item.active{
+    color:var(--oxblood);
+    border-left-color:var(--oxblood);
+    font-weight:600;
+  }
+  .rail-item:hover{ color:var(--ink); }
+
+  main{
+    margin-left:0;
+  }
+  @media (min-width:1080px){
+    main{ margin-left:168px; }
+  }
+  @media (max-width:1079px){
+    .rail{ display:none; }
+  }
+
+  section{
+    padding:96px 28px;
+  }
+  .inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+
+  .on-dark{ background:var(--forest); color:var(--cream); }
+  .on-dark h1, .on-dark h2, .on-dark h3{ color:var(--cream); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:60px 28px;
+    text-align:center;
+  }
+  .hero-frame{
+    position:relative;
+    max-width:760px;
+    padding:64px 20px;
+  }
+  .hero-frame::before, .hero-frame::after{
+    content:"";
+    position:absolute;
+    width:34px; height:34px;
+    border:1.5px solid var(--brass);
+    opacity:0.85;
+  }
+  .hero-frame::before{ top:0; left:0; border-right:none; border-bottom:none; }
+  .hero-frame::after{ bottom:0; right:0; border-left:none; border-top:none; }
+  .hero-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(32px, 5.4vw, 54px);
+    line-height:1.14;
+    font-weight:500;
+  }
+  .hero p.sub{
+    margin-top:22px;
+    font-size:clamp(16px, 2vw, 19px);
+    color:rgba(237,230,214,0.78);
+    font-weight:400;
+  }
+  .chip-row{
+    margin-top:36px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+  }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.04em;
+    padding:7px 14px;
+    border:1px solid rgba(180,146,79,0.55);
+    border-radius:100px;
+    color:var(--cream);
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:34px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(237,230,214,0.55);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .scroll-cue .arrow{
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(6px); }
+  }
+
+  /* ---------- Section headers ---------- */
+  .head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .head h2{
+    font-size:clamp(26px, 3.4vw, 36px);
+  }
+  .head p.lede{
+    margin-top:16px;
+    font-size:16.5px;
+    color:rgba(33,28,23,0.72);
+  }
+  .on-dark .head p.lede{ color:rgba(237,230,214,0.75); }
+
+  /* ---------- Reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- Role cards (chapter one) ---------- */
+  .role-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  @media (max-width:760px){
+    .role-grid{ grid-template-columns:1fr; }
+  }
+  .role-card{
+    background:#fff;
+    border:1px solid var(--hairline);
+    border-radius:6px;
+    padding:30px 24px;
+  }
+  .monogram{
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1.5px solid var(--brass);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    color:var(--brass-dark);
+    margin-bottom:20px;
+  }
+  .role-card h3{ font-size:20px; margin-bottom:10px; }
+  .role-card p{ font-size:14.5px; color:rgba(33,28,23,0.7); margin:0; }
+
+  /* ---------- Ticket component ---------- */
+  .ticket{
+    --page-bg:var(--paper);
+    position:relative;
+    background:#fff;
+    border:1px solid var(--hairline);
+    border-left:3px dashed var(--brass);
+    border-radius:4px;
+    padding:28px 26px 26px 30px;
+  }
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    left:-8px;
+    width:15px; height:15px;
+    border-radius:50%;
+    background:var(--page-bg);
+    border:1px solid var(--hairline);
+  }
+  .ticket::before{ top:-8px; }
+  .ticket::after{ bottom:-8px; }
+  .ticket .tnum{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--brass-dark);
+    display:block;
+    margin-bottom:10px;
+  }
+  .ticket h3{ font-size:19px; margin-bottom:14px; }
+  .ticket ul{
+    margin:0; padding:0;
+    list-style:none;
+  }
+  .ticket li{
+    font-size:14.5px;
+    color:rgba(33,28,23,0.78);
+    padding:7px 0;
+    border-top:1px solid var(--hairline);
+  }
+  .ticket li:first-child{ border-top:none; padding-top:0; }
+
+  .ticket-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+  .ticket-grid.two{ grid-template-columns:repeat(2,1fr); }
+  @media (max-width:760px){
+    .ticket-grid.two{ grid-template-columns:1fr; }
+  }
+
+  .systems-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .systems-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .systems-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Investment ---------- */
+  .invest-card{
+    --page-bg:var(--forest);
+    background:var(--forest-2);
+    border:1px solid var(--hairline-dark);
+    border-radius:8px;
+    padding:48px 40px;
+    text-align:center;
+  }
+  .price{
+    font-family:'Fraunces', serif;
+    font-size:clamp(40px, 7vw, 68px);
+    font-weight:500;
+    color:var(--cream);
+  }
+  .price-note{
+    margin-top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.05em;
+    color:rgba(237,230,214,0.6);
+  }
+  .deliverables{
+    margin-top:44px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    text-align:left;
+  }
+  @media (max-width:700px){ .deliverables{ grid-template-columns:1fr; } }
+  .deliverables .ticket{ background:var(--forest); }
+  .deliverables .ticket li, .deliverables .ticket p{ color:rgba(237,230,214,0.78); }
+  .deliverables .ticket h3{ color:var(--cream); }
+  .flex-note{
+    margin-top:34px;
+    font-size:14.5px;
+    color:rgba(237,230,214,0.65);
+    font-style:italic;
+  }
+
+  /* ---------- Next steps ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  @media (max-width:900px){ .steps{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .steps{ grid-template-columns:1fr; } }
+  .step{
+    padding-top:18px;
+    border-top:2px solid var(--brass);
+  }
+  .step .snum{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--brass);
+    letter-spacing:0.08em;
+  }
+  .step h3{ font-size:18px; margin:10px 0 8px; color:var(--cream); }
+  .step p{ font-size:14px; color:rgba(237,230,214,0.7); margin:0; }
+
+  footer{
+    padding:56px 28px 64px;
+    text-align:center;
+  }
+  footer .inner{ max-width:600px; }
+  footer p{ font-size:14.5px; color:rgba(33,28,23,0.6); margin:0 0 10px; }
+  footer .team{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    color:var(--brass-dark);
+  }
+
+  :focus-visible{
+    outline:2px solid var(--oxblood);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Section navigation">
+  <a class="rail-item" data-target="hero" href="#hero"><span class="num">—</span>Cover</a>
+  <a class="rail-item" data-target="overview" href="#overview"><span class="num">01</span>Overview</a>
+  <a class="rail-item" data-target="customers" href="#customers"><span class="num">02</span>Customers</a>
+  <a class="rail-item" data-target="salons" href="#salons"><span class="num">03</span>Salons</a>
+  <a class="rail-item" data-target="admin" href="#admin"><span class="num">04</span>For You</a>
+  <a class="rail-item" data-target="systems" href="#systems"><span class="num">05</span>Systems</a>
+  <a class="rail-item" data-target="investment" href="#investment"><span class="num">06</span>Investment</a>
+  <a class="rail-item" data-target="nextsteps" href="#nextsteps"><span class="num">07</span>Next Steps</a>
+</nav>
+
+<main>
+
+  <section id="hero" class="hero on-dark">
+    <div class="hero-frame">
+      <h1>Book your next salon visit, or have your barber come to you.</h1>
+      <div class="chip-row">
+        <span class="chip">Web &amp; Mobile</span>
+        <span class="chip">In-Salon &amp; Home Service</span>
+        <span class="chip">Built for the UK</span>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll to begin</span><span class="arrow">↓</span></div>
+  </section>
+
+  <section id="overview">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter One — The Big Picture</span>
+        <h2>One app. Three very different experiences.</h2>
+        <p class="lede">Three types of people use this platform — and each one gets a version of the app built just for them.</p>
+      </div>
+      <div class="role-grid reveal">
+        <div class="role-card">
+          <div class="monogram">C</div>
+          <h3>Customers</h3>
+          <p>People searching for a salon or barber and booking an appointment.</p>
+        </div>
+        <div class="role-card">
+          <div class="monogram">S</div>
+          <h3>Salons &amp; Barbers</h3>
+          <p>The businesses and freelancers getting booked, managing their day.</p>
+        </div>
+        <div class="role-card">
+          <div class="monogram">A</div>
+          <h3>You (Admin)</h3>
+          <p>Running the platform behind the scenes — who's allowed in, and how it's organised.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="customers">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter Two — For Your Customers</span>
+        <h2>What your customers can do</h2>
+      </div>
+      <div class="ticket reveal">
+        <span class="tnum">TICKET · CONSUMER APP</span>
+        <ul>
+          <li>Search for salons and barbers near you</li>
+          <li>See prices, photos, and reviews of a service before booking</li>
+          <li>Choose In-Salon or Home Service</li>
+          <li>Choose an available time</li>
+          <li>Pay by card, Apple Pay, or Google Pay</li>
+          <li>Track your appointment status live</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="salons">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter Three — For Salons &amp; Barbers</span>
+        <h2>What salons and barbers can do</h2>
+      </div>
+      <div class="ticket reveal">
+        <span class="tnum">TICKET · SERVICE PROVIDER APP</span>
+        <ul>
+          <li>Set up their profile and opening hours</li>
+          <li>List their services and prices</li>
+          <li>Block off days they're closed</li>
+          <li>Accept or decline bookings in one tap</li>
+          <li>See what they've earned and get paid weekly</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter Four — For You</span>
+        <h2>What you control</h2>
+      </div>
+      <div class="ticket reveal">
+        <span class="tnum">TICKET · ADMIN CONSOLE</span>
+        <ul>
+          <li>Approve new salons before they go live</li>
+          <li>Choose which salons get featured</li>
+          <li>Manage homepage banners</li>
+          <li>See every booking happening on the platform</li>
+          <li>Step in if there's a problem</li>
+          <li>Decide how much commission the platform earns per booking</li>
+          <li>Handle complaints and issue refunds</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter Five — What's Under the Hood</span>
+        <h2>The five systems that run it</h2>
+        <p class="lede">Behind the three experiences above, the app is really built from five moving parts.</p>
+      </div>
+      <div class="systems-grid reveal">
+        <div class="ticket">
+          <span class="tnum">PAY</span>
+          <h3>Payment System</h3>
+          <ul>
+            <li>What the customer pays for a service</li>
+            <li>How travel cost is added for home visits</li>
+            <li>How the platform's own fee is applied</li>
+            <li>How the money reaches the salon</li>
+          </ul>
+        </div>
+        <div class="ticket">
+          <span class="tnum">APT</span>
+          <h3>Appointment System</h3>
+          <ul>
+            <li>Requesting a time slot</li>
+            <li>Salon accepts, rejects, or marks it complete</li>
+            <li>Salons control their own calendar — blocking off days or setting buffer time between appointments</li>
+            <li>Full history of past and upcoming appointments</li>
+          </ul>
+        </div>
+        <div class="ticket">
+          <span class="tnum">SHW</span>
+          <h3>Showcase System</h3>
+          <ul>
+            <li>Salon profiles — photos, bio, opening hours</li>
+            <li>Service listings — prices, photos, descriptions</li>
+          </ul>
+        </div>
+        <div class="ticket">
+          <span class="tnum">REV</span>
+          <h3>Review System</h3>
+          <ul>
+            <li>Customers rate and review after a completed appointment</li>
+            <li>Customers can browse ratings and reviews before booking</li>
+          </ul>
+        </div>
+        <div class="ticket">
+          <span class="tnum">ADM</span>
+          <h3>Administration System</h3>
+          <ul>
+            <li>Approving new salons before they go live</li>
+            <li>Deciding what's featured on the homepage</li>
+            <li>Setting commission and handling refunds</li>
+            <li>See every appointment happening across the platform</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="investment" class="on-dark">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter Six — The Investment</span>
+        <h2>What this costs</h2>
+      </div>
+      <div class="invest-card reveal">
+        <div class="price mono">₦X,XXX,XXX</div>
+        <div class="price-note">TOTAL PROJECT INVESTMENT — PLACEHOLDER FIGURE</div>
+        <div class="deliverables">
+          <div class="ticket">
+            <span class="tnum">01 · BRANDING</span>
+            <p>Logo, colours, and visual identity for the platform.</p>
+          </div>
+          <div class="ticket">
+            <span class="tnum">02 · MOBILE APP</span>
+            <p>iOS and Android app for customers.</p>
+          </div>
+          <div class="ticket">
+            <span class="tnum">03 · WEB APP</span>
+            <p>Web platform covering the customer, salon, and admin experiences.</p>
+          </div>
+        </div>
+        <p class="flex-note">Flexible payment plan available — happy to walk through options.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="nextsteps" class="on-dark">
+    <div class="inner">
+      <div class="head reveal">
+        <span class="eyebrow">Chapter Seven — Next Steps</span>
+        <h2>What happens after you say yes</h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <span class="snum mono">01</span>
+          <h3>Kickoff</h3>
+          <p>We sit down, confirm scope, and lock the plan.</p>
+        </div>
+        <div class="step">
+          <span class="snum mono">02</span>
+          <h3>Plan &amp; Design</h3>
+          <p>We plan the scope and design every screen, then get it signed off.</p>
+        </div>
+        <div class="step">
+          <span class="snum mono">03</span>
+          <h3>Build</h3>
+          <p>Mobile, web, and backend get built in parallel.</p>
+        </div>
+        <div class="step">
+          <span class="snum mono">04</span>
+          <h3>Launch</h3>
+          <p>We test, polish, and put it live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <p class="team">DESIGN · WEB · MOBILE · BACKEND — ONE TEAM OF FOUR</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Scrollspy for side rail
+  const railItems = document.querySelectorAll('.rail-item');
+  const sections = document.querySelectorAll('main section[id]');
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        railItems.forEach(item => {
+          item.classList.toggle('active', item.dataset.target === id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+  sections.forEach(sec => spyObserver.observe(sec));
+</script>
+
+</body>
+</html>
